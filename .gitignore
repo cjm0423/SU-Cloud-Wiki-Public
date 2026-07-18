@@ -1,0 +1,12 @@
+site/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+
+# 팀원 노션 export 원본(raw) 임시 보관소.
+# 정규화 전 상태라 평문 크리덴셜·MAC 주소 등 민감정보가 섞여 있을 수
+# 있어 커밋하지 않는다 (설계안 1-4 참고). 폴더 존재 이유를 남기기
+# 위해 README.md만 예외로 추적한다.
+_inbox/*
+!_inbox/README.md

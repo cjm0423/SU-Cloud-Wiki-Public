@@ -1,0 +1,120 @@
+site_name: SU-Cloud Handbook
+site_description: SU-Cloud 프로젝트 학습·실습 기록 및 검증된 배포 가이드
+
+# 플러그인 선택 근거 (1-0. MkDocs 플러그인 조사):
+# - 폴더/파일명에 01-, 02- 숫자 prefix로 정렬 순서를 이미 고정했으므로
+#   awesome-nav 같은 순서 플러그인은 불필요.
+# - section-index 플러그인은 뺐다: mkdocs-section-index==0.3.12가
+#   properdocs라는 의심스러운 패키지를 의존성으로 끌어와 빌드 시
+#   "MkDocs 관리 중단, properdocs로 교체하라"는 선전성 경고를 출력하는
+#   것을 확인함 — 공급망 오염 정황이라 판단해 제거함. 폴더(챕터) 이름을
+#   클릭하면 index.md로 바로 이동하는 편의는 포기하고, 각 챕터의 첫 번째
+#   하위 문서(개요)를 클릭하는 방식으로 대체함.
+# - tags 플러그인은 tags_allowed 목록이 아직 확정 전이라 보류.
+theme:
+  name: material
+  language: ko
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: 다크 모드로 전환
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: 라이트 모드로 전환
+  features:
+    - navigation.instant
+    - navigation.tabs
+    - navigation.top
+    - search.suggest
+    - content.code.copy
+
+markdown_extensions:
+  - tables
+  - fenced_code
+  - attr_list
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+plugins:
+  - search
+
+# 폴더 번호(01-, 02- ...)는 URL/정렬용이고, 실제 사이드바에 보이는
+# 이름과 순서는 여기서 지정한다 (설계안 5장 참고).
+nav:
+  - 홈: index.md
+  - 시작하기:
+      - 개요: 00-start-here/index.md
+      - 학습 경로: 00-start-here/learning-path.md
+      - 기여 방법 요약: 00-start-here/how-to-contribute.md
+  - 프로젝트 소개:
+      - 개요: 01-project-overview/index.md
+      - SU-Cloud란: 01-project-overview/what-is-su-cloud.md
+      - 전체 아키텍처: 01-project-overview/architecture-big-picture.md
+      - 로드맵: 01-project-overview/roadmap-public.md
+  - OpenStack 개념:
+      - 개요: 02-openstack-basics/index.md
+      - 클라우드와 IaaS: 02-openstack-basics/cloud-and-iaas.md
+      - 핵심 컴포넌트: 02-openstack-basics/core-components.md
+      - 아키텍처와 노드 구성: 02-openstack-basics/architecture-and-nodes.md
+      - 확장 컴포넌트: 02-openstack-basics/extended-components.md
+  - 네트워크 기초:
+      - 개요: 03-network-basics/index.md
+      - VLAN: 03-network-basics/vlan-and-802.1q.md
+      - VXLAN과 오버레이: 03-network-basics/vxlan-and-overlay.md
+      - OVS 브릿지: 03-network-basics/ovs-bridges.md
+      - OVN과 Geneve: 03-network-basics/ovn-and-geneve.md
+      - Provider vs Self-Service: 03-network-basics/provider-vs-selfservice.md
+  - DevStack 실습:
+      - 개요: 04-devstack-lab/index.md
+      - 환경 구성: 04-devstack-lab/environment.md
+      - DevStack 설치: 04-devstack-lab/install-devstack.md
+      - 첫 VM과 네트워크: 04-devstack-lab/first-vm-and-network.md
+      - 자주 겪는 오류: 04-devstack-lab/common-errors.md
+  - VM 3-tier 과제:
+      - 개요: 05-vm-3tier-assignment/index.md
+      - 배포 절차: 05-vm-3tier-assignment/deployment-walkthrough.md
+      - Docker Compose 전환: 05-vm-3tier-assignment/docker-compose-guide.md
+      - 자주 겪는 오류: 05-vm-3tier-assignment/common-errors.md
+  - Proxmox 수동 설치:
+      - 개요: 06-manual-openstack-install/index.md
+      - 수동 설치 절차: 06-manual-openstack-install/manual-openstack-install.md
+      - 자주 겪는 오류: 06-manual-openstack-install/common-errors.md
+  - Kolla-Ansible 배포:
+      - 개요: 07-kolla-ansible-lab/index.md
+      - Kolla-Ansible이란: 07-kolla-ansible-lab/what-is-kolla-ansible.md
+      - 노드 준비: 07-kolla-ansible-lab/prepare-nodes.md
+      - 배포 절차: 07-kolla-ansible-lab/deploy-walkthrough.md
+      - 배포 검증: 07-kolla-ansible-lab/verify-deployment.md
+      - 자주 겪는 오류: 07-kolla-ansible-lab/common-errors.md
+  - 네트워크·HA 심화:
+      - 개요: 08-network-ha-deep-dive/index.md
+      - 패킷 흐름 추적: 08-network-ha-deep-dive/packet-flow-tcpdump.md
+      - OVN 흐름 분석: 08-network-ha-deep-dive/ovn-flow-analysis.md
+      - 카오스 엔지니어링: 08-network-ha-deep-dive/chaos-engineering.md
+  - 참고 자료:
+      - 개요: 09-study-materials/index.md
+      - 타 팀/타 학교 사례: 09-study-materials/external-cases.md
+      - 참고 링크: 09-study-materials/references.md
+  - 트러블슈팅 색인:
+      - 개요: 10-troubleshooting-faq/index.md
+      - FAQ: 10-troubleshooting-faq/faq.md
+  - 기여 가이드:
+      - 개요: 11-contributing/index.md
+      - 문서 작성 규칙: 11-contributing/writing-guide.md
+      - Issue/PR 가이드: 11-contributing/issue-pr-guide.md
+  - 템플릿:
+      - 개요: 99-templates/index.md
+      - concept: 99-templates/concept.md
+      - lab-guide: 99-templates/lab-guide.md
+      - troubleshooting: 99-templates/troubleshooting.md
+      - overview: 99-templates/overview.md
+      - process: 99-templates/process.md
